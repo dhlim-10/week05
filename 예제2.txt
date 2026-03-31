@@ -1,0 +1,33 @@
+import { useState } from "react";
+
+function SelectButton({ text, color }) {
+  const [selected, setSelected] = useState(false);
+
+  return (
+    <button
+      onClick={() => setSelected(!selected)}
+      style={{
+        backgroundColor: selected ? color : "#ddd",
+        color: selected ? "white" : "black",
+        padding: "10px 16px",
+        marginRight: "8px",
+        border: "none",
+        borderRadius: "8px",
+        cursor: "pointer",
+      }}
+    >
+      {selected ? `${text} 선택됨` : text}
+    </button>
+  );
+}
+function App() {
+  return (
+    <div>
+      <SelectButton text="로그인" color="blue" />
+      <SelectButton text="로그아웃" color="red" />
+      <SelectButton text="확인" color="green" />
+    </div>
+  );
+}
+
+export default App;

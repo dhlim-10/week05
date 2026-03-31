@@ -1,0 +1,49 @@
+import { useState } from "react";
+
+function GreetingCard({ name, message }) {
+  const [likes, setLikes] = useState(0);
+
+  return (
+    <div>
+      <h3>{name}님께</h3>
+      <p>{message}</p>
+      <p>좋아요 수 : {likes}</p>
+      <button onClick={() => setLikes(likes + 1)}>좋아요</button>
+    </div>
+  );
+} // ✅ 추가됨
+
+function Button({ text, color }) {
+  return (
+    <button style={{ backgroundColor: color, color: "white" }}>
+      {text}
+    </button>
+  );
+}
+
+function App() {
+  return (
+    <div
+      style={{
+        border: "1px solid #ccc",
+        padding: "16px",
+        marginBottom: "12px",
+      }}
+    >
+      <h1>5주차 수업</h1>
+      <div>
+        <GreetingCard name="민지" message="생일 축하해" />
+        <GreetingCard name="철수" message="시험 화이팅" />
+        <GreetingCard name="영희" message="좋은 하루" />
+      </div>
+
+      <hr />
+
+      <Button text="로그인" color="blue" />
+      <Button text="삭제" color="red" />
+      <Button text="확인" color="green" />
+    </div>
+  );
+}
+
+export default App;
